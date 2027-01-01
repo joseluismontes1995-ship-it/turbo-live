@@ -99,7 +99,8 @@ function beep(f,d=.12,t='triangle',v=.1){
 function crear(nombre,bot=false){
  let c=cs.find(o=>o.nombre===nombre);if(c)return c;
  const i=cs.length;
- c={nombre,bot,color:COL[i%8],carril:[0,-1,1,-2,2][i%5],dist:0,vel:118,boost:0,ghost:0,stun:0,acabado:false,t0:0,taps:0,px:W/2+[0,-1,1,-2,2][i%5]*90,py:H*.86,traje:TRAJE[i%8]};
+ const carril=[0,-1,1,-2,2][i%5];
+ c={nombre,bot,color:COL[i%8],carril,dist:0,vel:118,boost:0,ghost:0,stun:0,acabado:false,t0:0,taps:0,px:W/2+carril*86,py:H*.88,traje:TRAJE[i%8]};
  cs.push(c);return c;
 }
 const vuelta=c=>Math.min(VUELTAS,Math.floor(c.dist/META)+1);
@@ -281,14 +282,16 @@ function pista(bioma){
  x.fillStyle=degradado(HOR,H,nieve?'#cbd5e1':'#4d5a38',nieve?'#f1f5f9':'#28451f');x.fillRect(0,HOR,W,H-HOR);
  const m=W/2;
  poli(degradado(HOR,H,nieve?'#64748b':'#6b6670',nieve?'#334155':'#34353d',nieve?'#1e293b':'#222329'),m-22,HOR,m+22,HOR,m+312,H,m-312,H);
- for(let i=22;i>=0;i--){
-  const z=i+1-(scroll%1),p=q=>HOR+(H-HOR)/(1+q*.32),y0=p(z),y1=p(z-.5),y2=p(z-1),a=ancho(y0),b=ancho(y1),e=ancho(y2);
+ for(let i=44;i>=0;i--){
+  const z=i+1-(scroll%1),p=q=>HOR+(H-HOR)/(1+q*.17),y0=p(z),y1=p(z-.55),y2=p(z-1.1),a=ancho(y0),b=ancho(y1),e=ancho(y2);
   const par=(Math.floor(scroll)+i)%2;
   for(const d of[-1,1]){
    poli(par?'#e63946':(nieve?'#e2e8f0':'#f1f1f1'),m+d*a,y0,m+d*a*1.1,y0,m+d*e*1.1,y2,m+d*e,y2);
    poli(nieve?'#dbeafe':'#c9ced8',m+d*a*.34,y0,m+d*a*.36,y0,m+d*b*.36,y1,m+d*b*.34,y1);
   }
  }
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1.5;
+ for(const d of[-1,1]){x.beginPath();x.moveTo(m+d*22,HOR);x.lineTo(m+d*312,H);x.stroke()}
  [...propsEscena].sort((a,b)=>a.z-b.z).forEach(pr=>{
   const curva=Math.pow(pr.z,1.72);
   const py=HOR+curva*(H-HOR+45);
@@ -334,10 +337,13 @@ function dibujar(dt){
  const bioma=biomaActual();
  fondo(bioma);pista(bioma);
  const lider=Math.max(0,...cs.map(c=>c.dist));
+ const sal=cuenta>0?0:Math.min(1,(DUR-tiempo)/3.2);
  for(const c of cs){
   const atras=Math.min(360,lider-c.dist)/360;
-  const sal=cuenta>0?0:Math.min(1,(DUR-tiempo)/4),ty=H*.86-sal*H*.26*(1-atras),tx=W/2+c.carril*ancho(ty)*.34;
-  const k=Math.min(1,dt*5);c.px+=(tx-c.px)*k;c.py+=(ty-c.py)*k;
+  const baseSalida=H*.88-(c.carril*c.carril)*3;
+  const ty=cuenta>0?baseSalida:(baseSalida-sal*H*.22*(1-atras*.75));
+  const tx=W/2+c.carril*ancho(ty)*.34;
+  const k=Math.min(1,dt*6);c.px+=(tx-c.px)*k;c.py+=(ty-c.py)*k;
  }
  [...cs].sort((a,b)=>a.py-b.py).forEach(moto);
  if(cs.some(c=>c.boost)){x.strokeStyle='#ffffff55';x.lineWidth=2;for(let i=0;i<14;i++){const d=i%2?1:-1,a=W/2+d*(150+Math.random()*75),b=HOR+Math.random()*500;x.beginPath();x.moveTo(a,b);x.lineTo(a+d*14,b+60);x.stroke()}}
