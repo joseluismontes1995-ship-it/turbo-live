@@ -10,30 +10,33 @@
   #marco { position: relative; width: min(100vw, 450px); height: 100dvh; overflow: hidden; background: #0f172a; border: 3px solid #38bdf8; }
   canvas { width: 100%; height: 100%; display: block; }
 
-  #hud-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 4; gap: 8px; }
-  .panel { background: rgba(15, 23, 42, 0.84); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 12px; color: #fff; padding: 6px 10px; font-weight: 800; }
-  #vuelta { font-size: 13px; color: #fbbf24; text-align: center; }
-  #lideres { font-size: 11px; line-height: 1.35; min-width: 118px; }
+  #hud-top { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 4; gap: 8px; }
+  .panel { background: rgba(15, 23, 42, 0.86); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 12px; color: #fff; padding: 6px 9px; font-weight: 800; backdrop-filter: blur(4px); }
+  #vuelta { font-size: 12px; color: #fbbf24; text-align: center; min-width: 82px; }
+  #lideres { font-size: 11px; line-height: 1.35; min-width: 122px; }
 
-  #poderes { position: absolute; right: 8px; top: 96px; display: flex; flex-direction: column; gap: 5px; z-index: 4; }
-  .poder-pill { background: rgba(15,23,42,0.86); border: 1.5px solid rgba(255,255,255,0.22); color: #fff; border-radius: 10px; padding: 4px 8px; font-size: 10.5px; font-weight: 800; display: flex; justify-content: space-between; gap: 8px; cursor: pointer; }
+  #track-bar { position: absolute; top: 76px; left: 12px; right: 12px; height: 10px; background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; z-index: 4; pointer-events: none; overflow: visible; }
+  #track-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #fbbf24, #22c55e); transition: width 0.15s linear; }
+
+  #poderes { position: absolute; right: 8px; top: 124px; display: flex; flex-direction: column; gap: 5px; z-index: 4; }
+  .poder-pill { background: rgba(15,23,42,0.88); border: 1.5px solid rgba(255,255,255,0.22); color: #fff; border-radius: 10px; padding: 4px 8px; font-size: 10.5px; font-weight: 800; display: flex; justify-content: space-between; gap: 8px; cursor: pointer; }
   .poder-pill span:last-child { color: #fbbf24; }
 
-  #banner { position: absolute; top: 112px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); color: #f8fafc; border: 2px solid #fbbf24; border-radius: 999px; padding: 4px 12px; font-size: 11.5px; font-weight: 800; white-space: nowrap; z-index: 5; pointer-events: none; }
+  #banner { position: absolute; top: 94px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.94); color: #f8fafc; border: 1.5px solid #fbbf24; border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 800; white-space: nowrap; z-index: 5; pointer-events: none; }
   #banner:empty { display: none; }
 
-  #podio-overlay { position: absolute; inset: 0; background: rgba(2, 6, 23, 0.82); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; z-index: 8; color: #fff; text-align: center; padding: 20px; pointer-events: none; }
+  #podio-overlay { position: absolute; inset: 0; background: rgba(2, 6, 23, 0.85); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; z-index: 8; color: #fff; text-align: center; padding: 20px; pointer-events: none; }
   #podio-overlay h2 { color: #fbbf24; font-size: 24px; font-weight: 900; letter-spacing: 0.5px; }
-  .podio-fila { width: 88%; max-width: 300px; background: rgba(15, 23, 42, 0.95); border: 1.5px solid rgba(251, 191, 36, 0.45); border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; }
+  .podio-fila { width: 88%; max-width: 300px; background: rgba(15, 23, 42, 0.96); border: 1.5px solid rgba(251, 191, 36, 0.5); border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; }
   #podio-sub { font-size: 12px; color: #cbd5e1; font-weight: 700; margin-top: 4px; }
 
-  #controles { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; width: 96%; z-index: 9; }
-  button { border: 0; border-radius: 999px; padding: 7px 10px; font-size: 11.5px; font-weight: 900; background: #fbbf24; color: #0f172a; cursor: pointer; box-shadow: 0 2px 0 #b45309; }
+  #controles { position: absolute; bottom: 10px; left: 8px; right: 8px; display: flex; gap: 5px; justify-content: space-between; z-index: 9; }
+  button { flex: 1 1 0; min-width: 0; border: 0; border-radius: 999px; padding: 8px 6px; font-size: 11px; font-weight: 900; background: #fbbf24; color: #0f172a; cursor: pointer; box-shadow: 0 2px 0 #b45309; white-space: nowrap; }
   button:active { transform: translateY(2px); }
   #live.on { background: #22c55e; color: #fff; box-shadow: 0 2px 0 #15803d; }
   #live { background: #ef4444; color: #fff; box-shadow: 0 2px 0 #991b1b; }
 
-  #modalKey { position: absolute; inset: 0; background: rgba(2,6,23,0.82); display: none; align-items: center; justify-content: center; z-index: 10; padding: 18px; }
+  #modalKey { position: absolute; inset: 0; background: rgba(2,6,23,0.84); display: none; align-items: center; justify-content: center; z-index: 10; padding: 18px; }
   #modalKey .box { width: 100%; background: #0f172a; border: 2px solid #fbbf24; border-radius: 16px; padding: 16px; color: #fff; text-align: center; }
   #modalKey input { width: 100%; padding: 10px; border-radius: 10px; border: 0; margin: 10px 0; font-size: 14px; }
 </style>
@@ -47,6 +50,8 @@
     <div class="panel" id="vuelta">VUELTA 1/5<br><span id="reloj">01:35</span></div>
   </div>
 
+  <div id="track-bar"><div id="track-fill"></div></div>
+
   <div id="poderes">
     <div class="poder-pill" data-poder="nitro"><span>🔥 Nitro</span><span>Base</span></div>
     <div class="poder-pill" data-poder="skull"><span>💀 Skull</span><span>30+</span></div>
@@ -55,7 +60,7 @@
     <div class="poder-pill" data-poder="ghost"><span>👻 Ghost</span><span>200+</span></div>
   </div>
 
-  <div id="banner">Escribe "me" · Tap tap = impulso · Regalos = poderes</div>
+  <div id="banner">Escribe "me" · Tap = impulso · Regalos = poderes</div>
 
   <div id="podio-overlay">
     <h2>🏆 PODIO FINAL</h2>
@@ -64,12 +69,12 @@
   </div>
 
   <div id="controles">
-    <button id="btnBot">+ Bot</button>
-    <button id="btnTap">👆 Tap</button>
-    <button id="btnPoder">⚡ Poder</button>
-    <button id="btnSonido">🔊 Off</button>
+    <button id="btnBot">+Bot</button>
+    <button id="btnTap">👆Tap</button>
+    <button id="btnPoder">⚡Poder</button>
+    <button id="btnSonido">🔊Off</button>
     <button id="btnKey">🔑</button>
-    <button id="live">🔴 Live</button>
+    <button id="live">🔴Live</button>
   </div>
 
   <div id="modalKey">
@@ -103,7 +108,6 @@ let botCount = 0;
 let ws = null;
 let shake = 0;
 
-// Audio: efectos puntuales + motor continuo suave
 let sonidoOn = false;
 let audioCtx = null;
 let motorOsc = null;
@@ -114,10 +118,10 @@ let ultimoTickMs = 0;
 
 const $ = id => document.getElementById(id);
 
-function avisar(msg) {
+function avisar(msg, ms = 1400) {
   $('banner').textContent = msg;
   clearTimeout(avisar._t);
-  avisar._t = setTimeout(() => { $('banner').textContent = ''; }, 2300);
+  avisar._t = setTimeout(() => { $('banner').textContent = ''; }, ms);
 }
 
 function asegurarAudio() {
@@ -163,7 +167,7 @@ function actualizarMotor(liderVel, hayBoost) {
   const norm = Math.max(0, Math.min(1.4, (liderVel - 60) / 260));
   const baseFreq = cuentaAtras > 0 ? 48 : (56 + norm * 66 + (hayBoost ? 24 : 0));
   const cutoff = cuentaAtras > 0 ? 140 : (200 + norm * 420 + (hayBoost ? 220 : 0));
-  const vol = cuentaAtras > 0 ? 0.015 : (0.025 + norm * 0.032);
+  const vol = cuentaAtras > 0 ? 0.014 : (0.024 + norm * 0.03);
 
   motorOsc.frequency.setTargetAtTime(baseFreq, t, 0.08);
   motorSubOsc.frequency.setTargetAtTime(baseFreq * 2, t, 0.08);
@@ -173,7 +177,7 @@ function actualizarMotor(liderVel, hayBoost) {
 
 function beep(freq = 520, dur = 0.09, tipo = 'triangle', vol = 0.12) {
   if (!sonidoOn) return;
-  aseguradoAudio();
+  asegurarAudio();
   const t = audioCtx.currentTime;
   const osc = audioCtx.createOscillator();
   const g = audioCtx.createGain();
@@ -189,9 +193,9 @@ function beep(freq = 520, dur = 0.09, tipo = 'triangle', vol = 0.12) {
 function tickTap() {
   if (!sonidoOn) return;
   const ahora = performance.now();
-  if (ahora - ultimoTickMs < 65) return;
+  if (ahora - ultimoTickMs < 75) return;
   ultimoTickMs = ahora;
-  beep(780 + Math.random() * 140, 0.035, 'sine', 0.045);
+  beep(780 + Math.random() * 140, 0.032, 'sine', 0.04);
 }
 
 function crearCorredor(nombre, esBot = false) {
@@ -205,7 +209,7 @@ function crearCorredor(nombre, esBot = false) {
     carril: (idx % 5) - 2,
     dist: 0,
     vuelta: 1,
-    vel: 110,
+    vel: 118,
     boostTimer: 0,
     ghostTimer: 0,
     stunTimer: 0,
@@ -242,55 +246,55 @@ function tapAvanzar(nombre, cantidad = 1) {
 function activarPoder(nombre, tipo) {
   const c = crearCorredor(nombre);
   if (terminado) return;
-  shake = 9;
+  shake = 7;
 
   if (tipo === 'nitro') {
     c.boostTimer = 3.2;
     c.vel = 340;
-    efectos.push({ tipo: 'chispas', x: W * 0.5, y: H * 0.72, vida: 1 });
-    beep(740, 0.14, 'sawtooth', 0.09);
-    avisar(`🔥 ${nombre} activó NITRO`);
+    efectos.push({ tipo: 'chispas', x: W * 0.5, y: H * 0.74, vida: 1 });
+    beep(740, 0.13, 'sawtooth', 0.08);
+    avisar(`🔥 ${nombre} · NITRO`);
   } else if (tipo === 'skull') {
     const rivales = corredores.filter(o => o !== c && !o.acabado && o.ghostTimer <= 0);
     if (rivales.length) {
       rivales.sort((a, b) => b.dist - a.dist);
       const victima = rivales[0];
-      victima.stunTimer = 2.2;
-      victima.vel = 24;
+      victima.stunTimer = 2.0;
+      victima.vel = 28;
       efectos.push({ tipo: 'onda', x: W * 0.5, y: H * 0.62, r: 10, color: 'rgba(239,68,68,', vida: 1 });
-      beep(240, 0.18, 'square', 0.08);
-      avisar(`💀 ${nombre} golpeó a ${victima.nombre}`);
+      beep(240, 0.16, 'square', 0.07);
+      avisar(`💀 ${nombre} → ${victima.nombre}`);
     } else {
       c.boostTimer = 2.0;
-      avisar(`💀 ${nombre} sin blancos · turbo corto`);
+      avisar(`💀 ${nombre} · turbo`);
     }
   } else if (tipo === 'meteor') {
-    efectos.push({ tipo: 'meteor', x: W * (0.25 + Math.random() * 0.5), y: H * 0.22, vy: 24, vida: 1 });
+    efectos.push({ tipo: 'meteor', x: W * (0.28 + Math.random() * 0.44), y: H * 0.34, vy: 26, vida: 1 });
     let afectados = 0;
     corredores.forEach(o => {
-      if (o !== c && !o.acabado && o.ghostTimer <= 0 && Math.random() < 0.5) {
-        o.stunTimer = 1.6;
-        o.vel = 35;
+      if (o !== c && !o.acabado && o.ghostTimer <= 0 && Math.random() < 0.45) {
+        o.stunTimer = 1.4;
+        o.vel = 38;
         afectados++;
       }
     });
-    beep(190, 0.22, 'sawtooth', 0.11);
-    avisar(`☄️ ${nombre} lanzó METEORITO (${afectados} golpeados)`);
+    beep(190, 0.2, 'sawtooth', 0.1);
+    avisar(`☄️ ${nombre} · METEOR (${afectados})`);
   } else if (tipo === 'portal') {
     if (!c.acabado) {
-      c.dist = Math.min(META_DIST * VUELTAS_TOTAL, c.dist + 260);
+      c.dist = Math.min(META_DIST * VUELTAS_TOTAL, c.dist + 240);
       evaluarMeta(c);
     }
-    efectos.push({ tipo: 'portal', x: W * 0.5, y: H * 0.56, r: 12, vida: 1 });
-    beep(920, 0.16, 'sine', 0.11);
-    avisar(`🌀 ${nombre} saltó con PORTAL`);
+    efectos.push({ tipo: 'portal', x: W * 0.5, y: H * 0.58, r: 12, vida: 1 });
+    beep(920, 0.15, 'sine', 0.1);
+    avisar(`🌀 ${nombre} · PORTAL`);
   } else if (tipo === 'ghost') {
-    c.ghostTimer = 6.0;
-    c.boostTimer = 3.5;
+    c.ghostTimer = 5.5;
+    c.boostTimer = 3.2;
     c.stunTimer = 0;
     efectos.push({ tipo: 'onda', x: W * 0.5, y: H * 0.68, r: 14, color: 'rgba(251,146,60,', vida: 1 });
-    beep(620, 0.24, 'triangle', 0.12);
-    avisar(`👻 ${nombre} activó GHOST RIDER`);
+    beep(620, 0.22, 'triangle', 0.11);
+    avisar(`👻 ${nombre} · GHOST`);
   }
 }
 
@@ -308,7 +312,7 @@ function evaluarMeta(c) {
   if (!c.acabado && c.dist >= META_DIST * VUELTAS_TOTAL) {
     c.acabado = true;
     ordenLlegada.push(c);
-    if (ordenLlegada.length === 1) avisar(`🏁 1º ${c.nombre} cruzó la meta`);
+    if (ordenLlegada.length === 1) avisar(`🏁 1º ${c.nombre}`, 1800);
     if (ordenLlegada.length >= 3 || ordenLlegada.length === corredores.length) {
       finalizarCarrera();
     }
@@ -319,7 +323,7 @@ function finalizarCarrera() {
   if (terminado) return;
   terminado = true;
   actualizarMotor(0, false);
-  beep(880, 0.28, 'triangle', 0.14);
+  beep(880, 0.28, 'triangle', 0.13);
 
   const ranking = [...ordenLlegada];
   const resto = corredores
@@ -369,8 +373,8 @@ function actualizar(dt) {
     const prev = Math.ceil(cuentaAtras);
     cuentaAtras = Math.max(0, cuentaAtras - dt);
     const curr = Math.ceil(cuentaAtras);
-    if (curr !== prev && curr > 0) beep(440, 0.07, 'sine', 0.08);
-    if (cuentaAtras === 0) beep(980, 0.16, 'triangle', 0.12);
+    if (curr !== prev && curr > 0) beep(440, 0.07, 'sine', 0.07);
+    if (cuentaAtras === 0) beep(980, 0.16, 'triangle', 0.11);
   } else if (!terminado) {
     tiempoRestante = Math.max(0, tiempoRestante - dt);
     if (tiempoRestante <= 0) finalizarCarrera();
@@ -384,11 +388,11 @@ function actualizar(dt) {
     if (c.boostTimer > 0) { c.boostTimer = Math.max(0, c.boostTimer - dt); hayBoost = true; }
     if (c.ghostTimer > 0) { c.ghostTimer = Math.max(0, c.ghostTimer - dt); hayBoost = true; }
 
-    if (c.esBot && !c.acabado && cuentaAtras <= 0 && c.stunTimer <= 0 && Math.random() < dt * 2.6) {
-      c.vel = Math.min(c.vel + 34, 240);
+    if (c.esBot && !c.acabado && cuentaAtras <= 0 && c.stunTimer <= 0 && Math.random() < dt * 2.5) {
+      c.vel = Math.min(c.vel + 32, 235);
     }
 
-    const velBase = c.acabado ? 150 : (c.stunTimer > 0 ? 22 : (c.boostTimer > 0 ? 315 : 118));
+    const velBase = c.acabado ? 150 : (c.stunTimer > 0 ? 24 : (c.boostTimer > 0 ? 310 : 118));
     c.vel += (velBase - c.vel) * Math.min(1, dt * 1.85);
     if (c.vel > liderVel) liderVel = c.vel;
 
@@ -403,7 +407,7 @@ function actualizar(dt) {
   for (let i = efectos.length - 1; i >= 0; i--) {
     const e = efectos[i];
     if (e.tipo === 'portal') { e.r += 15; e.vida -= dt * 1.7; }
-    if (e.tipo === 'meteor') { e.y += e.vy; e.vida -= dt * 1.4; }
+    if (e.tipo === 'meteor') { e.y += e.vy; e.vida -= dt * 1.5; }
     if (e.tipo === 'onda') { e.r += 18; e.vida -= dt * 2.1; }
     if (e.tipo === 'chispas') { e.vida -= dt * 2.4; }
     if (e.vida <= 0) efectos.splice(i, 1);
@@ -412,11 +416,80 @@ function actualizar(dt) {
   const orden = [...corredores].sort((a, b) => b.dist - a.dist);
   $('lideres').innerHTML = orden.slice(0, 5).map((c, i) =>
     `${i + 1}. ${c.nombre.slice(0, 10)} <span style="color:#fbbf24">V${c.vuelta}</span>`
-  ).join('<br>') || '🏁 Escribe "me" o + Bot';
+  ).join('<br>') || '🏁 Escribe "me" o +Bot';
 
-  const liderV = orden[0]?.vuelta || 1;
+  const lider = orden[0];
+  const pct = lider ? Math.min(100, (lider.dist / (META_DIST * VUELTAS_TOTAL)) * 100) : 0;
+  $('track-fill').style.width = pct.toFixed(1) + '%';
+
+  const liderV = lider?.vuelta || 1;
   const m = Math.floor(tiempoRestante / 60), s = Math.floor(tiempoRestante % 60);
   $('vuelta').innerHTML = `VUELTA ${liderV}/${VUELTAS_TOTAL}<br><span id="reloj">${m}:${s < 10 ? '0' : ''}${s}</span>`;
+}
+
+function dibujarPista(scroll) {
+  const horizonY = H * 0.34;
+  const roadH = H - horizonY;
+
+  const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+  sky.addColorStop(0, '#0ea5e9');
+  sky.addColorStop(1, '#bae6fd');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, horizonY);
+
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(0, horizonY, W, roadH);
+
+  // Franjas laterales de césped y pianos
+  const bands = 14;
+  for (let i = 0; i < bands; i++) {
+    const t0 = i / bands;
+    const t1 = (i + 1) / bands;
+    const y0 = horizonY + t0 * roadH;
+    const y1 = horizonY + t1 * roadH;
+    const half0 = 32 + t0 * 195;
+    const half1 = 32 + t1 * 195;
+    const odd = (Math.floor(i + scroll / 48) % 2) === 0;
+
+    ctx.fillStyle = odd ? '#3f6212' : '#365314';
+    ctx.fillRect(0, y0, W * 0.5 - half0, y1 - y0 + 1);
+    ctx.fillRect(W * 0.5 + half0, y0, W * 0.5 - half0, y1 - y0 + 1);
+
+    // Asfalto
+    ctx.fillStyle = odd ? '#334155' : '#2b3648';
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5 - half0, y0);
+    ctx.lineTo(W * 0.5 + half0, y0);
+    ctx.lineTo(W * 0.5 + half1, y1);
+    ctx.lineTo(W * 0.5 - half1, y1);
+    ctx.closePath();
+    ctx.fill();
+
+    // Pianos rojo/blanco
+    const curb0 = half0 * 0.08;
+    const curb1 = half1 * 0.08;
+    ctx.fillStyle = odd ? '#ef4444' : '#f8fafc';
+    for (const dir of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5 + dir * half0, y0);
+      ctx.lineTo(W * 0.5 + dir * (half0 - curb0), y0);
+      ctx.lineTo(W * 0.5 + dir * (half1 - curb1), y1);
+      ctx.lineTo(W * 0.5 + dir * half1, y1);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  // Líneas de carril centrales
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+  ctx.lineWidth = 3;
+  for (let y = horizonY + 12 + (scroll % 70); y < H; y += 70) {
+    const t = (y - horizonY) / roadH;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5, y);
+    ctx.lineTo(W * 0.5, y + 26 * t + 6);
+    ctx.stroke();
+  }
 }
 
 function dibujar() {
@@ -426,80 +499,66 @@ function dibujar() {
     shake *= 0.85;
   }
 
-  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.36);
-  sky.addColorStop(0, '#38bdf8');
-  sky.addColorStop(1, '#e0f2fe');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, H * 0.36);
-
-  ctx.fillStyle = '#3f6212';
-  ctx.fillRect(0, H * 0.36, W, H * 0.64);
-
-  ctx.fillStyle = '#334155';
-  ctx.beginPath();
-  ctx.moveTo(W * 0.42, H * 0.36);
-  ctx.lineTo(W * 0.58, H * 0.36);
-  ctx.lineTo(W * 0.96, H);
-  ctx.lineTo(W * 0.04, H);
-  ctx.closePath();
-  ctx.fill();
-
   const liderVel = corredores.length ? Math.max(...corredores.map(c => c.vel)) : 118;
-  const scroll = (performance.now() * (0.28 + liderVel * 0.0022)) % 80;
-  ctx.strokeStyle = 'rgba(255,255,255,0.48)';
-  ctx.lineWidth = 4;
-  for (let y = H * 0.38 + scroll; y < H; y += 80) {
-    const t = (y - H * 0.36) / (H * 0.64);
-    ctx.beginPath();
-    ctx.moveTo(W * 0.5, y);
-    ctx.lineTo(W * 0.5, y + 32 * t + 8);
-    ctx.stroke();
-  }
+  const scroll = (performance.now() * (0.28 + liderVel * 0.0024)) % 480;
+  dibujarPista(scroll);
 
+  // Cámara relativa acotada para que nadie se pierda fuera del encuadre
   const orden = [...corredores].sort((a, b) => a.dist - b.dist);
   const liderDist = orden[orden.length - 1]?.dist || 0;
 
   for (const c of orden) {
-    const rel = Math.max(-1, Math.min(1, (c.dist - liderDist + 260) / 520));
-    const y = H * 0.46 + rel * (H * 0.43);
-    const t = (y - H * 0.36) / (H * 0.64);
-    const x = W * 0.5 + c.carril * (58 * t + 14);
-    const r = 10 + t * 18;
+    const delta = Math.max(-360, Math.min(0, c.dist - liderDist));
+    const normPos = 1 + delta / 360; // 0 (atrás) -> 1 (líder)
+    const y = H * 0.44 + (1 - normPos * 0.58) * (H * 0.36);
+    const t = Math.max(0.15, Math.min(1, (y - H * 0.34) / (H * 0.66)));
+    const x = W * 0.5 + c.carril * (54 * t + 14);
+    const r = 12 + t * 16;
 
     if (c.ghostTimer > 0) {
-      ctx.fillStyle = 'rgba(251, 146, 60, 0.38)';
-      ctx.beginPath(); ctx.arc(x, y, r * 1.65, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(251, 146, 60, 0.35)';
+      ctx.beginPath(); ctx.arc(x, y, r * 1.35, 0, Math.PI * 2); ctx.fill();
     } else if (c.boostTimer > 0) {
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.32)';
-      ctx.beginPath(); ctx.arc(x, y, r * 1.4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(249, 115, 22, 0.55)';
-      ctx.beginPath(); ctx.arc(x, y + r * 1.15, r * 0.45, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+      ctx.beginPath(); ctx.arc(x, y, r * 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.7)';
+      ctx.beginPath(); ctx.arc(x, y + r * 1.05, r * 0.38, 0, Math.PI * 2); ctx.fill();
     }
 
+    // Sombra
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath(); ctx.ellipse(x, y + r * 0.85, r * 0.68, r * 0.24, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Moto
     ctx.fillStyle = c.stunTimer > 0 ? '#64748b' : c.color;
     ctx.beginPath();
-    ctx.roundRect(x - r * 0.65, y - r, r * 1.3, r * 1.8, 6);
+    ctx.roundRect(x - r * 0.65, y - r, r * 1.3, r * 1.8, 7);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
 
     ctx.fillStyle = '#fff';
-    ctx.font = `900 ${Math.max(10, Math.round(r * 0.65))}px Inter, sans-serif`;
+    ctx.font = `900 ${Math.max(11, Math.round(r * 0.65))}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText(c.ghostTimer > 0 ? '👻' : (c.stunTimer > 0 ? '💫' : '🏍️'), x, y + r * 0.35);
 
-    ctx.fillStyle = 'rgba(15,23,42,0.85)';
-    ctx.fillRect(x - 36, y - r - 20, 72, 15);
+    // Etiqueta limpia
+    const label = c.nombre.slice(0, 10);
+    ctx.fillStyle = 'rgba(15,23,42,0.88)';
+    ctx.beginPath(); ctx.roundRect(x - 38, y - r - 22, 76, 16, 6); ctx.fill();
     ctx.fillStyle = '#fff';
     ctx.font = '800 10px Inter, sans-serif';
-    ctx.fillText(c.nombre.slice(0, 11), x, y - r - 9);
+    ctx.fillText(label, x, y - r - 11);
   }
 
   for (const e of efectos) {
     if (e.tipo === 'portal') {
       ctx.strokeStyle = `rgba(168,85,247,${e.vida})`;
-      ctx.lineWidth = 8;
+      ctx.lineWidth = 7;
       ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.stroke();
     } else if (e.tipo === 'meteor') {
-      ctx.font = '44px sans-serif';
+      ctx.font = '38px sans-serif';
       ctx.fillText('☄️', e.x, e.y);
     } else if (e.tipo === 'onda') {
       ctx.strokeStyle = `${e.color}${e.vida})`;
@@ -512,12 +571,12 @@ function dibujar() {
   }
 
   if (cuentaAtras > 0) {
-    ctx.fillStyle = 'rgba(2,6,23,0.55)';
+    ctx.fillStyle = 'rgba(2,6,23,0.52)';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#fbbf24';
-    ctx.font = '900 72px Inter, sans-serif';
+    ctx.font = '900 76px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(Math.ceil(cuentaAtras), W * 0.5, H * 0.48);
+    ctx.fillText(Math.ceil(cuentaAtras), W * 0.5, H * 0.46);
   }
 
   ctx.restore();
@@ -548,9 +607,9 @@ $('btnPoder').onclick = () => {
 };
 $('btnSonido').onclick = () => {
   sonidoOn = !sonidoOn;
-  $('btnSonido').textContent = sonidoOn ? '🔊 On' : '🔊 Off';
+  $('btnSonido').textContent = sonidoOn ? '🔊On' : '🔊Off';
   if (sonidoOn) {
-    aseguradoAudio();
+    asegurarAudio();
     beep(660, 0.1, 'triangle', 0.1);
   } else if (motorGain && audioCtx) {
     motorGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.06);
@@ -566,8 +625,8 @@ document.querySelectorAll('.poder-pill').forEach(el => {
 function conectarLive(key) {
   if (ws) ws.close();
   ws = new WebSocket('wss://ws.eulerstream.com?uniqueId=joseluis_trader&features.bundleEvents=false&apiKey=' + encodeURIComponent(key));
-  ws.onopen = () => { $('live').classList.add('on'); $('live').textContent = '🟢 Live'; avisar('Conectado al Live'); };
-  ws.onclose = () => { $('live').classList.remove('on'); $('live').textContent = '🔴 Live'; ws = null; };
+  ws.onopen = () => { $('live').classList.add('on'); $('live').textContent = '🟢Live'; avisar('Conectado al Live'); };
+  ws.onclose = () => { $('live').classList.remove('on'); $('live').textContent = '🔴Live'; ws = null; };
   ws.onmessage = ev => {
     let frame; try { frame = JSON.parse(ev.data); } catch { return; }
     for (const m of (frame.messages || [frame])) {
