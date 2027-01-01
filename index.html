@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Turbo Live — Carrera Interactiva</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#05070d;display:flex;justify-content:center;height:100dvh;overflow:hidden}
+html,body{background:#05070d;display:flex;justify-content:center;width:100%;height:100dvh;overflow:hidden}
 #marco{position:relative;width:min(100vw,450px);height:100dvh;overflow:hidden}
+#marco:fullscreen,#marco:-webkit-full-screen{width:100vw;height:100dvh;max-width:none}
 canvas{width:100%;height:100%;display:block}
 .panel{position:absolute;top:8px;background:rgba(5,8,18,.74);border-radius:8px;color:#fff;padding:6px 10px;font-weight:800;font-size:11px;line-height:1.4}
 #lideres{left:8px;min-width:130px;border-left:4px solid #ffb020}
@@ -20,8 +21,9 @@ canvas{width:100%;height:100%;display:block}
 #banner:empty{display:none}
 #podio{position:absolute;inset:0;background:#020611e0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:800}
 .fila{width:280px;display:flex;justify-content:space-between;background:#121a2e;border-radius:10px;padding:12px 14px}
-#controles{position:absolute;bottom:10px;left:8px;right:8px;display:flex;gap:5px;z-index:2}
-button{flex:1;border:0;border-radius:999px;padding:9px 4px;font-size:11px;font-weight:900;background:#ffb020;color:#111827;cursor:pointer}
+#controles{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:8px;right:8px;display:flex;gap:4px;z-index:2}
+button{flex:1;border:0;border-radius:999px;padding:9px 3px;font-size:10.5px;font-weight:900;background:#ffb020;color:#111827;cursor:pointer}
+#btnFull{flex:.68;background:#1e293b;color:#fff}
 #live{background:#e5383b;color:#fff}#live.on{background:#16a34a}
 </style></head><body>
 <div id="marco">
@@ -32,7 +34,7 @@ button{flex:1;border:0;border-radius:999px;padding:9px 4px;font-size:11px;font-w
 <div id="poderes"></div>
 <div id="banner">Escribe "me" · Tap = impulso · Regalos = poderes</div>
 <div id="podio"></div>
-<div id="controles"><button id="btnBot">+Bot</button><button id="btnTap">👆Tap</button><button id="btnPoder">⚡Poder</button><button id="btnSonido">🔊Off</button><button id="btnKey">🔑</button><button id="live">🔴Live</button></div>
+<div id="controles"><button id="btnBot">+Bot</button><button id="btnTap">👆Tap</button><button id="btnPoder">⚡Poder</button><button id="btnSonido">🔊Off</button><button id="btnKey">🔑</button><button id="btnFull">⛶</button><button id="live">🔴Live</button></div>
 </div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d');
@@ -187,6 +189,7 @@ function actualizar(dt){
 
 // ---------- Gráficos y Biomas por Vuelta ----------
 function poli(col,...p){x.fillStyle=col;x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.fill()}
+function trazo(col,w,...p){x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.closePath();x.stroke()}
 function elipse(col,a,b,rx,ry){x.fillStyle=col;x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fill()}
 function degradado(y0,y1,...c){const g=x.createLinearGradient(0,y0,0,y1);c.forEach((k,i)=>g.addColorStop(i/(c.length-1),k));return g}
 const ancho=y=>22+(y-HOR)/(H-HOR)*290;
@@ -198,11 +201,16 @@ const biomaActual=()=>{
 };
 function arbol(px,py,s,nieve){
  if(s<.12)return;
- x.fillStyle='#4b2e1e';x.fillRect(px-3*s,py-16*s,6*s+1,18*s);
+ const k=s*1.58;
+ x.fillStyle='#4b2e1e';x.fillRect(px-4*k,py-20*k,8*k+1,22*k);
  for(let i=0;i<3;i++){
-  const by=py-(14+i*15)*s,w=(24-i*5)*s,h=(26-i*3)*s;
-  poli(nieve?'#1e4d3b':'#1b5e20',px,by-h,px-w,by,px+w,by);
-  if(nieve)poli('#f8fafc',px,by-h,px-w*.65,by-h*.38,px,by-h*.22,px+w*.65,by-h*.38);
+  const by=py-(16+i*16)*k,w=(28-i*5)*k,h=(30-i*3)*k;
+  poli(nieve?'#14532d':'#166534',px,by-h,px-w,by,px+w,by);
+  trazo('#052e16',Math.max(1,1.5*k),px,by-h,px-w,by,px+w,by);
+  if(nieve){
+   poli('#f8fafc',px,by-h,px-w*.72,by-h*.34,px,by-h*.18,px+w*.72,by-h*.34);
+   trazo('#94a3b8',Math.max(1,1.1*k),px,by-h,px-w*.72,by-h*.34,px,by-h*.18,px+w*.72,by-h*.34);
+  }
  }
 }
 function fondo(bioma){
@@ -216,14 +224,21 @@ function fondo(bioma){
   x.fillStyle=degradado(0,HOR,'#0f172a','#1e3a5f','#64748b','#fed7aa');x.fillRect(0,0,W,HOR);
   elipse('#fde68a',95,120,26,26);
   poli('#334155',0,HOR,40,175,115,245,190,145,280,255,375,165,450,235,450,HOR);
+  trazo('#0f172a',2.5,0,HOR,40,175,115,245,190,145,280,255,375,165,450,235,450,HOR);
   poli('#475569',0,HOR,0,235,75,205,155,260,245,195,335,252,450,210,450,HOR);
+  trazo('#1e293b',2,0,HOR,0,235,75,205,155,260,245,195,335,252,450,210,450,HOR);
  }else{
-  x.fillStyle=degradado(0,HOR,'#0b192c','#1d4ed8','#93c5fd','#f8fafc');x.fillRect(0,0,W,HOR);
+  x.fillStyle=degradado(0,HOR,'#0b192c','#1d4ed8','#93c5fd','#e2e8f0');x.fillRect(0,0,W,HOR);
   elipse('#ffffff',345,92,24,24);
-  poli('#cbd5e1',0,HOR,55,155,135,242,225,132,315,240,395,152,450,215,450,HOR);
-  poli('#f1f5f9',55,155,26,188,62,182,82,196,55,155);
-  poli('#f1f5f9',225,132,194,172,228,165,256,178,225,132);
-  poli('#f1f5f9',395,152,366,188,402,182,428,196,395,152);
+  const picos=[0,HOR,55,155,135,242,225,132,315,240,395,152,450,215,450,HOR];
+  poli('#64748b',...picos);
+  trazo('#1e293b',3,...picos);
+  poli('#f8fafc',55,155,24,195,62,188,88,202,55,155);
+  trazo('#334155',1.8,55,155,24,195,62,188,88,202,55,155);
+  poli('#f8fafc',225,132,190,180,228,172,262,188,225,132);
+  trazo('#334155',1.8,225,132,190,180,228,172,262,188,225,132);
+  poli('#f8fafc',395,152,362,195,402,188,434,202,395,152);
+  trazo('#334155',1.8,395,152,362,195,402,188,434,202,395,152);
  }
 }
 function pista(bioma){
@@ -318,7 +333,7 @@ function dibujar(dt){
 let last=performance.now();
 (function loop(now=last){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;actualizar(dt);dibujar(dt);requestAnimationFrame(loop)})();
 
-// ---------- Controles y Live ----------
+// ---------- Controles, Pantalla Completa y Live ----------
 const nuevoBot=()=>crear('Rider'+(++bots),true);
 for(let i=0;i<3;i++)nuevoBot();
 const alguno=()=>cs.length?cs[Math.floor(Math.random()*cs.length)].nombre:'Rider1';
@@ -327,6 +342,12 @@ $('btnBot').onclick=nuevoBot;
 $('btnTap').onclick=()=>tap(alguno(),2);
 $('btnPoder').onclick=()=>poder(alguno(),Object.keys(P)[Math.floor(Math.random()*5)]);
 $('btnSonido').onclick=()=>{son=!son;$('btnSonido').textContent=son?'🔊On':'🔊Off';if(son)audio();else if(gain&&au)gain.gain.setTargetAtTime(0,au.currentTime,.06)};
+function toggleFull(){
+ const el=$('marco'),fs=document.fullscreenElement||document.webkitFullscreenElement;
+ if(!fs){(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el)?.catch(()=>{});window.scrollTo(0,1)}
+ else (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch(()=>{});
+}
+$('btnFull').onclick=toggleFull;
 const leer=()=>{try{return localStorage.getItem('eulerKey')}catch{return null}};
 function conectar(k){
  if(ws)ws.close();
@@ -349,5 +370,8 @@ function conectar(k){
 }
 function pedirClave(){const k=prompt('Clave EulerStream (API Key):',leer()||'');if(k){try{localStorage.setItem('eulerKey',k.trim())}catch{}conectar(k.trim())}}
 $('btnKey').onclick=pedirClave;
-$('live').onclick=()=>{if(ws)ws.close();else if(leer())conectar(leer());else pedirClave()};
+$('live').onclick=()=>{
+ if(!(document.fullscreenElement||document.webkitFullscreenElement))toggleFull();
+ if(ws)ws.close();else if(leer())conectar(leer());else pedirClave();
+};
 </script></body></html>
