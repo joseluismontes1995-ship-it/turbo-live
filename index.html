@@ -1,8 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8">
+<html lang="es">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Turbo Live — Carrera Continua de 6 Minutos</title>
+<title>Turbo Live — Carrera Continua de 8 Minutos</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{background:#05070d;display:flex;justify-content:center;width:100%;height:100dvh;overflow:hidden}
@@ -30,7 +32,9 @@ button{flex:1;border:0;border-radius:999px;padding:9px 3px;font-size:10.5px;font
 #live.on{background:#16a34a}
 #marco.live-connected #controles button:not(#live){display:none}
 #marco.live-connected #live{flex:1;background:#16a34a;color:#fff}
-</style></head><body>
+</style>
+</head>
+<body>
 <div id="marco">
 <canvas id="c"></canvas>
 <div class="panel" id="lideres"></div>
@@ -39,11 +43,19 @@ button{flex:1;border:0;border-radius:999px;padding:9px 3px;font-size:10.5px;font
 <div id="poderes"><div class="poderes-titulo">Activa los poderes</div></div>
 <div id="banner">Escribe "me" · Tap = impulso · Regalos = poderes</div>
 <div id="podio"></div>
-<div id="controles"><button id="btnBot">+Bot</button><button id="btnTap">👆Tap</button><button id="btnPoder">⚡Poder</button><button id="btnSonido">🔊Off</button><button id="btnKey">🔑</button><button id="btnFull">⛶</button><button id="live">🔴Live</button></div>
+<div id="controles">
+<button id="btnBot">+Bot</button>
+<button id="btnTap">👆Tap</button>
+<button id="btnPoder">⚡Poder</button>
+<button id="btnSonido">🔊Off</button>
+<button id="btnKey">👤TikTok</button>
+<button id="btnFull">⛶</button>
+<button id="live">🔴Live</button>
+</div>
 </div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d');
-const W=450,H=900,HOR=300,META=5200,VUELTAS=5,DUR=360,TRAJE=['#f4f4f5','#16a34a','#7c3aed','#dc2626','#0f766e','#1d4ed8','#f59e0b','#be185d'];
+const W=450,H=900,HOR=300,META=5200,VUELTAS=5,DUR=480,TRAJE=['#f4f4f5','#16a34a','#7c3aed','#dc2626','#0f766e','#1d4ed8','#f59e0b','#be185d'];
 cv.width=W;cv.height=H;
 const COL=['#0ea5e9','#f97316','#eab308','#ec4899','#a855f7','#22c55e','#ef4444','#14b8a6'];
 const P={
@@ -56,7 +68,8 @@ const P={
 let cs=[],fx=[],llegada=[],cuenta=4,tiempo=DUR,ronda=1,acel=0,fin=false,iv,bots=0,ws,shake=0,scroll=0,flash=0,flash2=0;
 let eventoMitadHecho=false,nivelesGolpeados=new Set(),ultimoBioma='ciudad',ultimoEventoCatastrofico='';
 let lluviaTimer=0,lluvia=[],nubesTormenta=false,flashTormenta=0;
-let ovni=null,ovniHecho=false,granizoTimer=0,granizo=[];
+let ovni=null,ovniHecho=false,granizoTimer=0,granizo=[],nevadasHecha=false;
+let arenaTimer=0,arena=[];
 let son=false,au,osc,gain,tAviso;
 let propsEscena=[],distArbol=0,distPoste=0,ladoArbol=1,ladoPoste=-1;
 const esc=s=>String(s).replace(/[&<>"]/g,m=>'&#'+m.charCodeAt(0)+';');
@@ -134,7 +147,7 @@ function avanzar(c,d){
  if(!c.acabado&&c.dist>=META*VUELTAS){
   c.acabado=true;llegada.push(c);
   if(llegada.length===1)avisar(`🏁 1º ${c.nombre}`);
-  // La carrera nunca termina por llegada individual: el reloj global de 6 minutos manda.
+  // La carrera nunca termina por llegada individual: el reloj global de 8 minutos manda.
  }
 }
 function tap(nombre,cant=1){
@@ -169,17 +182,17 @@ function dispararTormenta(titulo,durStun=1.6,fuerzaShake=20){
  });
 }
 function iniciarGranizo(){
- granizoTimer=120;
+ if(nevadasHecha)return;nevadasHecha=true;granizoTimer=6;
  shake=Math.max(shake,11);
  granizoSonido();
- avisar('❄️ NEVADA TORRENCIAL · TODOS AFECTADOS',2400);
+ avisar('❄️ TORMENTA DE NIEVE · 6 SEGUNDOS',2400);
  for(let i=0;i<220;i++){
   granizo.push({x:Math.random()*W,y:Math.random()*H*.7,vx:-95-Math.random()*70,vy:540+Math.random()*280,r:3+Math.random()*3.5});
  }
  cs.forEach(c=>{
   if(c.acabado)return;
-  c.stun=Math.max(c.stun,2.2);
-  c.vel=Math.min(c.vel,42);
+  c.stun=Math.max(c.stun,6);
+  c.vel=Math.min(c.vel,30);
   fx.push({t:'onda',c,v:1,col:'186,230,253'});
  });
 }
@@ -190,6 +203,23 @@ function actualizarGranizo(dt){
  }
  for(const g of granizo){g.x+=g.vx*dt;g.y+=g.vy*dt}
  granizo=granizo.filter(g=>g.y<H+24&&g.x>-40);
+ if(granizoTimer<=0)granizo=[];
+}
+function iniciarArena(){
+ arenaTimer=8;arena=[];shake=Math.max(shake,9);
+ avisar('🌪️ TORMENTA DE ARENA · TODOS LOS RIDERS AFECTADOS',2300);
+ for(let i=0;i<300;i++)arena.push({x:Math.random()*W,y:Math.random()*H,vx:-150-Math.random()*230,vy:25+Math.random()*100,r:2+Math.random()*5,a:.18+Math.random()*.45});
+ cs.forEach(c=>{if(!c.acabado){c.stun=Math.max(c.stun,2.5);c.vel=Math.min(c.vel,35);}});
+}
+function actualizarArena(dt){
+ if(arenaTimer>0){arenaTimer=Math.max(0,arenaTimer-dt);for(let i=0;i<28;i++)arena.push({x:W+Math.random()*50,y:Math.random()*H,vx:-180-Math.random()*250,vy:20+Math.random()*110,r:2+Math.random()*5,a:.18+Math.random()*.45});}
+ for(const p of arena){p.x+=p.vx*dt;p.y+=p.vy*dt;}
+ arena=arena.filter(p=>p.x>-30&&p.y<H+30);
+}
+function dibujarArena(){
+ if(arenaTimer<=0&&arena.length===0)return;
+ x.fillStyle=`rgba(194,132,55,${arenaTimer>0?.30:.12})`;x.fillRect(0,0,W,H);
+ for(const p of arena){x.fillStyle=`rgba(226,174,103,${p.a})`;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill();}
 }
 function iniciarLluvia(){
  nubesTormenta=true;
@@ -303,14 +333,15 @@ function finalizar(){
 }
 function reiniciar(){
  clearInterval(iv);const n=cs.filter(c=>c.bot).length||3;
- cs=[];fx=[];llegada=[];propsEscena=[];granizo=[];granizoTimer=0;lluvia=[];lluviaTimer=0;nubesTormenta=false;flashTormenta=0;distArbol=0;distPoste=0;cuenta=4;tiempo=DUR;ronda++;acel=0;flash=0;flash2=0;eventoMitadHecho=false;nivelesGolpeados.clear();ultimoBioma='ciudad';ultimoEventoCatastrofico='';ovni=null;ovniHecho=false;fin=false;$('podio').style.display='none';
+ cs=[];fx=[];llegada=[];propsEscena=[];granizo=[];granizoTimer=0;nevadasHecha=false;arena=[];arenaTimer=0;lluvia=[];lluviaTimer=0;nubesTormenta=false;flashTormenta=0;distArbol=0;distPoste=0;cuenta=4;tiempo=DUR;ronda++;acel=0;flash=0;flash2=0;eventoMitadHecho=false;nivelesGolpeados.clear();ultimoBioma='ciudad';ultimoEventoCatastrofico='';ovni=null;ovniHecho=false;fin=false;$('podio').style.display='none';
  for(let i=1;i<=n;i++)crear('Rider'+i,true);
 }
 const biomaActual=()=>{
  const transcurrido=DUR-tiempo;
  if(transcurrido<120)return 'ciudad';
  if(transcurrido<240)return 'montana';
- return 'nieve';
+ if(transcurrido<360)return 'nieve';
+ return 'desierto';
 };
 function eventoCatastrofico(bioma){
  if(bioma==='ciudad'){
@@ -319,11 +350,9 @@ function eventoCatastrofico(bioma){
   ovni=null;ovniHecho=false;
   iniciarOvni();
   avisar('🛸 OVNI · RAYOS CONTRA TODOS LOS PARTICIPANTES',2200);
- }else{
-  iniciarGranizo();
-  shake=Math.max(shake,12);
-  golpe();
- }
+ }else if(bioma==='nieve'){
+  iniciarGranizo();shake=Math.max(shake,12);golpe();
+ }else{iniciarArena();golpe();}
 }
 function actualizarEscena(dt,top,bioma){
  if(cuenta>0||fin)return;
@@ -334,7 +363,8 @@ function actualizarEscena(dt,top,bioma){
  if(distArbol>=2.4){
   distArbol=0;
   ladoArbol*=-1;
-  const tipo=bioma==='nieve'?'pino':(bioma==='montana'&&Math.random()<.28?'roca':'arbol');
+  const tipo=bioma==='nieve'?'pino':(bioma==='desierto'?'roca':(bioma==='montana'&&Math.random()<.28?'roca':'arbol'));
+  if(bioma==='desierto'&&Math.random()<.30)propsEscena.push({tipo:'camello',lado:ladoArbol,z:0,escala:.85+Math.random()*.3});
   propsEscena.push({tipo,lado:ladoArbol,z:0,escala:.85+Math.random()*.35});
  }
  if(bioma==='ciudad'&&distPoste>=3.3){
@@ -354,10 +384,9 @@ function actualizar(dt){
   const dentroPista=transcurrido%120;
   const bloque=Math.floor(dentroPista/30);
   if(bioma==='ciudad'&&!nubesTormenta)iniciarLluvia();
-  // Evento en 0:30, 1:00 y 1:30 de cada pista. El cambio de escenario
-  // ocurre exactamente en 2:00 y no detiene ni reinicia el reloj.
+  // Eventos catastróficos en cada pista. La nieve se activa una sola vez.
   const claveEvento=bioma+'-'+Math.floor(transcurrido/30);
-  if(bloque>=1&&bloque<=3&&claveEvento!==ultimoEventoCatastrofico){
+  if(bloque>=1&&bloque<=3&&claveEvento!==ultimoEventoCatastrofico&&!(bioma==='nieve'&&nevadasHecha)){
    ultimoEventoCatastrofico=claveEvento;
    eventoCatastrofico(bioma);
   }
@@ -376,21 +405,23 @@ function actualizar(dt){
    lluviaTimer=0;lluvia=[];nubesTormenta=false;
    granizoTimer=0;granizo=[];
    ovni=null;ovniHecho=false;
+  }else if(bioma==='nieve'){
+   lluviaTimer=0;lluvia=[];nubesTormenta=false;ovni=null;ovniHecho=false;granizoTimer=0;granizo=[];
   }else{
-   lluviaTimer=0;lluvia=[];nubesTormenta=false;
-   ovni=null;ovniHecho=false;
-   iniciarGranizo();
+   lluviaTimer=0;lluvia=[];nubesTormenta=false;ovni=null;ovniHecho=false;granizoTimer=0;granizo=[];arenaTimer=0;arena=[];
   }
  }
  actualizarOvni(dt);
  actualizarGranizo(dt);
  actualizarLluvia(dt);
+ actualizarArena(dt);
  flashTormenta=Math.max(0,flashTormenta-dt);
  let top=118;
  for(const c of cs){
   for(const k of['stun','boost','ghost'])c[k]=Math.max(0,c[k]-dt);
   if(c.bot&&!c.acabado&&cuenta<=0&&!c.stun&&Math.random()<dt*2.5)c.vel=Math.min(c.vel+32,235);
-  const base=c.acabado?150:c.stun?24:c.boost?310:118;
+  const climaLento=(granizoTimer>0||arenaTimer>0)&&!c.boost;
+  const base=c.acabado?150:c.stun?24:c.boost?310:climaLento?58:118;
   c.vel+=(base-c.vel)*Math.min(1,dt*1.85);
   if(cuenta<=0&&!c.acabado)avanzar(c,c.vel*dt*1.85);
   top=Math.max(top,c.vel);
@@ -405,7 +436,7 @@ function actualizar(dt){
  $('lideres').innerHTML=o.slice(0,5).map((c,i)=>`${i+1}. ${esc(c.nombre.slice(0,10))} <span style="color:#ffb020">V${vuelta(c)}</span>`).join('<br>');
  $('fill').style.width=(1-tiempo/DUR)*100+'%';
  const s=Math.ceil(tiempo);
- const nombrePista=bioma==='ciudad'?'CIUDAD':bioma==='montana'?'BOSQUE':'NIEVE';
+ const nombrePista=bioma==='ciudad'?'CIUDAD':bioma==='montana'?'BOSQUE':bioma==='nieve'?'NIEVE':'DESIERTO';
  $('vuelta').innerHTML=`RONDA ${ronda} · ${nombrePista}<br><span id="reloj">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`;
 }
 
@@ -490,6 +521,17 @@ function dibujarOvni(){
  }
  x.restore();
 }
+function camello(px,py,s){
+ if(s<.08)return;const k=s;
+ x.save();x.translate(px,py);x.scale(k,k);
+ x.strokeStyle='#704321';x.lineWidth=5;x.lineCap='round';
+ for(const d of [-12,10]){x.beginPath();x.moveTo(d,-15);x.lineTo(d-2,3);x.lineTo(d-7,5);x.stroke();}
+ x.fillStyle='#b7793f';x.beginPath();x.ellipse(0,-20,25,12,0,0,Math.PI*2);x.fill();
+ x.beginPath();x.moveTo(-8,-25);x.quadraticCurveTo(-17,-49,-5,-46);x.quadraticCurveTo(5,-48,7,-28);x.fill();
+ x.beginPath();x.moveTo(16,-25);x.lineTo(23,-38);x.lineTo(30,-37);x.lineTo(28,-27);x.closePath();x.fill();
+ x.fillStyle='#21140c';x.beginPath();x.arc(25,-34,1.8,0,Math.PI*2);x.fill();
+ x.restore();
+}
 function fondo(bioma){
  if(bioma==='ciudad'){
   x.fillStyle=degradado(0,HOR,'#17234d','#6a4c80','#f28f5c','#ffd48a');x.fillRect(0,0,W,HOR);
@@ -504,7 +546,7 @@ function fondo(bioma){
   trazo('#0f172a',2.5,0,HOR,40,175,115,245,190,145,280,255,375,165,450,235,450,HOR);
   poli('#475569',0,HOR,0,235,75,205,155,260,245,195,335,252,450,210,450,HOR);
   trazo('#1e293b',2,0,HOR,0,235,75,205,155,260,245,195,335,252,450,210,450,HOR);
- }else{
+ }else if(bioma==='nieve'){
   x.fillStyle=degradado(0,HOR,'#0b192c','#1d4ed8','#93c5fd','#e2e8f0');x.fillRect(0,0,W,HOR);
   elipse('#ffffff',345,92,24,24);
   const picos=[0,HOR,55,155,135,242,225,132,315,240,395,152,450,215,450,HOR];
@@ -517,11 +559,31 @@ function fondo(bioma){
   poli('#f8fafc',395,152,362,195,402,188,434,202,395,152);
   trazo('#334155',1.8,395,152,362,195,402,188,434,202,395,152);
   dibujarNubesNieve();
+ }else{
+  // Desierto egipcio: pirámides y Gran Esfinge al fondo.
+  x.fillStyle=degradado(0,HOR,'#713f24','#d97736','#fbbf65','#fde68a');x.fillRect(0,0,W,HOR);
+  elipse('#fff1b8',340,95,35,35);
+  poli('#a34f24',0,HOR,0,235,75,190,150,248,235,188,330,245,450,205,450,HOR);
+  poli('#c16b2d',0,HOR,0,265,90,220,175,270,270,220,360,270,450,240,450,HOR);
+  // Pirámide principal
+  poli('#d9a45b',38,254,112,132,188,254);
+  poli('#f0c477',112,132,188,254,112,254);
+  poli('#b8793e',38,254,112,132,112,254);
+  // Pirámide secundaria
+  poli('#c98c4b',190,258,246,174,302,258);
+  poli('#e6b66c',246,174,302,258,246,258);
+  poli('#a96c3c',190,258,246,174,246,258);
+  // Gran Esfinge estilizada
+  x.fillStyle='#a96738';
+  x.beginPath();x.moveTo(310,278);x.lineTo(310,261);x.quadraticCurveTo(315,250,326,248);x.lineTo(329,220);x.quadraticCurveTo(333,211,341,219);x.lineTo(348,246);x.quadraticCurveTo(364,247,374,258);x.lineTo(402,263);x.quadraticCurveTo(414,267,418,278);x.closePath();x.fill();
+  poli('#7f482c',326,224,331,211,342,216,350,245,337,248);
+  x.strokeStyle='#6f3d27';x.lineWidth=2;x.beginPath();x.moveTo(335,235);x.lineTo(343,237);x.moveTo(339,246);x.lineTo(347,248);x.stroke();
+  poli('#e0a34e',0,HOR,75,270,155,282,240,268,330,285,450,265,450,HOR);
  }
 }
 function pista(bioma){
  const nieve=bioma==='nieve';
- x.fillStyle=degradado(HOR,H,nieve?'#cbd5e1':'#4d5a38',nieve?'#f1f5f9':'#28451f');x.fillRect(0,HOR,W,H-HOR);
+ x.fillStyle=degradado(HOR,H,nieve?'#cbd5e1':bioma==='desierto'?'#d9a441':'#4d5a38',nieve?'#f1f5f9':bioma==='desierto'?'#b8752b':'#28451f');x.fillRect(0,HOR,W,H-HOR);
  const m=W/2;
  poli(degradado(HOR,H,nieve?'#64748b':'#6b6670',nieve?'#334155':'#34353d',nieve?'#1e293b':'#222329'),m-22,HOR,m+22,HOR,m+312,H,m-312,H);
  for(let i=44;i>=0;i--){
@@ -543,7 +605,8 @@ function pista(bioma){
   x.save();
   x.globalAlpha=Math.min(1,pr.z*2.6);
   if(pr.tipo==='poste')poste(px,py,s);
-  else if(pr.tipo==='roca')elipse('#64748b',px,py-8*s,24*s,14*s);
+  else if(pr.tipo==='roca')elipse(bioma==='desierto'?'#8b5a2b':'#64748b',px,py-8*s,24*s,14*s);
+  else if(pr.tipo==='camello')camello(px,py,s);
   else arbol(px,py,s,pr.tipo==='pino');
   x.restore();
  });
@@ -588,6 +651,7 @@ function dibujar(dt){
  const bioma=biomaActual();
  fondo(bioma);pista(bioma);
  if(bioma==='ciudad')dibujarTormenta();
+ if(bioma==='desierto')dibujarArena();
  const lider=Math.max(0,...cs.map(c=>c.dist));
  const sal=cuenta>0?0:Math.min(1,(DUR-tiempo)/4.5);
  for(const c of cs){
@@ -650,50 +714,47 @@ function toggleFull(){
  else (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch(()=>{});
 }
 $('btnFull').onclick=toggleFull;
-const leer=()=>{try{return localStorage.getItem('eulerKey')}catch{return null}};
+const leerUsuario=()=>{try{return localStorage.getItem('tiktokUser')||'joseluis_trader'}catch{return 'joseluis_trader'}};
 function actualizarEstadoLive(conectado){
  const marco=$('marco'),btn=$('live');
  marco.classList.toggle('live-connected',!!conectado);
  btn.classList.toggle('on',!!conectado);
  btn.textContent=conectado?'🟢 Live':'🔴 Live';
 }
-function conectar(k){
+function conectar(usuario){
  if(ws)ws.close();
- const socket=new WebSocket('wss://ws.eulerstream.com?uniqueId=joseluis_trader&features.bundleEvents=false&apiKey='+encodeURIComponent(k));
+ const limpio=String(usuario||'').trim().replace(/^@/,'');
+ if(!/^[a-zA-Z0-9._]{2,30}$/.test(limpio)){avisar('Usuario TikTok no válido');return}
+ try{localStorage.setItem('tiktokUser',limpio)}catch{}
+ const proto=location.protocol==='https:'?'wss:':'ws:';
+ const socket=new WebSocket(`${proto}//${location.host}/live?username=${encodeURIComponent(limpio)}`);
  ws=socket;
- socket.onopen=()=>{
-  if(ws!==socket)return;
-  actualizarEstadoLive(true);
-  avisar('Conectado al Live');
- };
- socket.onclose=()=>{
-  if(ws!==socket)return;
-  ws=null;
-  actualizarEstadoLive(false);
-  avisar('Live desconectado');
- };
- socket.onerror=()=>{try{socket.close()}catch{}};
+ socket.onopen=()=>{if(ws!==socket)return;actualizarEstadoLive(true);avisar('Conectado al servidor · esperando LIVE')};
+ socket.onclose=()=>{if(ws!==socket)return;ws=null;actualizarEstadoLive(false);avisar('Live desconectado')};
+ socket.onerror=()=>{avisar('No se pudo conectar. Revisa el servidor.');try{socket.close()}catch{}};
  socket.onmessage=ev=>{
   if(ws!==socket)return;
   let f;try{f=JSON.parse(ev.data)}catch{return}
+  if(f.type==='server.status'){avisar('🟢 EulerStream conectado · @'+(f.data?.username||''));return}
+  if(f.type==='server.error'){avisar('⚠️ '+(f.data?.message||'Error de EulerStream'),4000);return}
+  if(f.type==='server.closed'){avisar('EulerStream cerró la conexión',3500);return}
   for(const m of f.messages||[f]){
    const d=m.data||{},u=d.user||{},user=u.uniqueId||u.nickname||d.uniqueId,t=(m.type||'').toLowerCase();
    if(!user)continue;
    if(t.includes('chat')){const txt=(d.comment||d.content||'').toLowerCase();if(txt.includes('me')||txt.includes('jugar'))crear(user)}
    else if(t.includes('like'))tap(user,Math.min(d.count||d.likeCount||1,20));
-   else if(t.includes('gift')&&d.repeatEnd!==false){
-    const n=d.gift?.giftName||'',v=d.gift?.diamondCount||1;
-    poder(user,resolverRegalo(n,v));
-   }
+   else if(t.includes('gift')&&d.repeatEnd!==false){const n=d.gift?.giftName||'',v=d.gift?.diamondCount||1;poder(user,resolverRegalo(n,v))}
   }
  };
 }
-function pedirClave(){const k=prompt('Clave EulerStream (API Key):',leer()||'');if(k){try{localStorage.setItem('eulerKey',k.trim())}catch{}conectar(k.trim())}}
-$('btnKey').onclick=pedirClave;
+function pedirUsuario(){const u=prompt('Usuario de TikTok LIVE (sin @):',leerUsuario());if(u)conectar(u)}
+$('btnKey').onclick=pedirUsuario;
 actualizarEstadoLive(false);
 $('live').onclick=()=>{
  if(ws){ws.close();return}
  if(!(document.fullscreenElement||document.webkitFullscreenElement))toggleFull();
- if(leer())conectar(leer());else pedirClave();
+ pedirUsuario();
 };
-</script></body></html>
+</script>
+</body>
+</html>
